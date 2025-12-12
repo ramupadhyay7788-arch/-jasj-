@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Romance Wheel</title><!--
+    ═══════════════════════════════════════════════════������══════
+    CUSTOMIZATION GUIDE - Yahan se edit karo
+    ═══════════════════════════════════════════════════════════
+    
+    1. AUDIO: Line 850 pe <audio> tag mein apna romantic song URL daalo
+       Example: <source src="https://example.com/romantic-song.mp3" type="audio/mpeg">
+    
+    2. PASSAGES: Line 900+ pe passages array edit karo (30 cards)
+       Line 950+ pe highlightedPassages edit karo (5 special cards)
+    
+    3. COLORS: Line 35 pe CSS variables change kar sakte ho
+    
+    ══�����═════════════�����══════════════════════════════════════════
+  -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;family=Dancing+Script:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    :root {
+      /* Romantic premium colors */
+      --bg-deepest: #0a0015;
+      --bg-gradient-1: #1a0033;
+      --bg-gradient-2: #330066;
+      --bg-gradient-3: #4d0099;
+      --primary-pink: #ff6ec7;
+      --primary-purple: #a855f7;
+      --primary-gold: #ffd700;
+      --accent-rose: #ff1493;
+      --accent-lavender: #e0b0ff;
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --text-light: #ffffff;
+      --text-soft: rgba(255, 255, 255, 0.8);
+      --shadow-pink: 0 0 50px rgba(255, 110, 199, 0.6);
+      --shadow-purple: 0 0 50px rgba(168, 85, 247, 0.6);
+      --shadow-gold: 0 0 50px rgba(255, 215, 0, 0.5);
+      
+      --font-base: 16;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
+      color: var(--text-light);
+      position: relative;
+      overflow-y: auto;
+    }
+    
+    /* Animated gradient background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 20% 50%, rgba(255, 110, 199, 0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 50%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 50% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+      animation: gradientShift 20s ease infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    @keyframes gradientShift {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(10%, -10%) rotate(120deg); }
+      66% { transform: translate(-10%, 10%) rotate(240deg); }
+    }
+    
+    /* Floating hearts/particles */
+    .particles-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    
+    .heart-particle {
+      position: absolute;
+      color: var(--primary-pink);
+      font-size: 20px;
+      opacity: 0;
+      animation: floatHeart 15s infinite ease-in-out;
+      text-shadow: 0 0 10px var(--primary-pink);
+    }
+    
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100%) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.7;
+      }
+      90% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: translateY(-100%) translateX(var(--drift)) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    /* Sparkle overlay */
+    .sparkles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.8) 1px, transparent 1px),
+        radial-gradient(circle at 80% 70%, rgba(255, 110, 199, 0.8) 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.8) 1px, transparent 1px);
+      background-size: 200px 200px, 300px 300px, 250px 250px;
+      animation: sparkleMove 30s linear infinite;
+      opacity: 0.6;
+    }
+    
+    @keyframes sparkleMove {
+      0% { background-position: 0 0, 0 0, 0 0; }
+      100% { background-position: 200px 200px, -300px 300px, 250px -250px; }
+    }
+    
+    /* Main wrapper */
+    .app-wrapper {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      min-height: 100%;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    /* Welcome Screen (Page 1) */
+    .welcome-screen {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      animation: welcomeFadeIn 2s ease-out;
+    }
+    
+    @keyframes welcomeFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    .welcome-content {
+      text-align: center;
+      animation: welcomeFloat 3s ease-in-out infinite;
+    }
+    
+    @keyframes welcomeFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .welcome-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: calc(var(--font-base) * 5.5px);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary-pink) 0%, var(--primary-purple) 50%, var(--primary-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 2rem;
+      animation: welcomeGlow 2s ease-in-out infinite;
+      letter-spacing: 3px;
+    }
+    
+    @keyframes welcomeGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 30px rgba(255, 110, 199, 0.8));
+      }
+      50% {
+        filter: drop-shadow(0 0 60px rgba(168, 85, 247, 1));
+      }
+    }
+    
+    .welcome-text {
+      font-size: calc(var(--font-base) * 1.8px);
+      color: var(--text-soft);
+      margin-bottom: 3rem;
+      letter-spacing: 2px;
+      font-weight: 300;
+    }
+    
+    .welcome-btn {
+      font-size: calc(var(--font-base) * 1.3px);
+      padding: 1.3rem 3rem;
+      animation: welcomeBtnPulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes welcomeBtnPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 40px rgba(255, 110, 199, 0.6);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 80px rgba(168, 85, 247, 0.8);
+      }
+    }
+    
+    /* Main screen */
+    .main-screen {
+      width: 100%;
+    }
+    
+    /* Messages Screen (Page 3) */
+    .messages-screen {
+      width: 100%;
+      min-height: 100vh;
+      padding: 3rem 1rem;
+      animation: messagesSlideIn 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    
+    @keyframes messagesSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .messages-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .messages-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: calc(var(--font-base) * 3.5px);
+      background: linear-gradient(135deg, var(--primary-pink), var(--primary-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+      animation: titleGlow 3s ease-in-out infinite;
+    }
+    
+    .messages-subtitle {
+      font-size: calc(var(--font-base) * 1.2px);
+      color: var(--text-soft);
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+    
+    .messages-actions {
+      text-align: center;
+      margin-top: 3rem;
+    }
+    
+    /* Premium entrance section */
+    .entrance-section {
+      text-align: center;
+      margin-bottom: 3rem;
+      animation: entranceReveal 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    
+    @keyframes entranceReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(-50px);
+        filter: blur(20px);
+      }
+      60% {
+        opacity: 1;
+        filter: blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+      }
+    }
+    
+    .main-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: calc(var(--font-base) * 4.5px);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary-pink) 0%, var(--primary-purple) 50%, var(--primary-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+      animation: titleGlow 3s ease-in-out infinite;
+      letter-spacing: 2px;
+    }
+    
+    @keyframes titleGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 20px rgba(255, 110, 199, 0.6));
+      }
+      50% {
+        filter: drop-shadow(0 0 40px rgba(168, 85, 247, 0.8));
+      }
+    }
+    
+    .subtitle {
+      font-size: calc(var(--font-base) * 1.3px);
+      font-weight: 300;
+      color: var(--text-soft);
+      letter-spacing: 3px;
+      overflow: hidden;
+      border-right: 2px solid var(--primary-pink);
+      white-space: nowrap;
+      margin: 0 auto;
+      animation: typing 4s steps(40) 1s forwards, blink 0.8s step-end infinite;
+      max-width: 0;
+    }
+    
+    @keyframes typing {
+      from { max-width: 0; }
+      to { max-width: 100%; }
+    }
+    
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+    
+    /* Control buttons */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+      animation: slideUpFade 1.5s ease-out 0.5s backwards;
+    }
+    
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .btn {
+      position: relative;
+      padding: 1rem 2.5rem;
+      font-size: calc(var(--font-base) * 1px);
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-light);
+      background: linear-gradient(135deg, rgba(255, 110, 199, 0.3), rgba(168, 85, 247, 0.3));
+      border: 2px solid var(--primary-pink);
+      border-radius: 50px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-pink);
+      outline: none;
+    }
+    
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    
+    .btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: var(--shadow-purple), 0 10px 40px rgba(255, 110, 199, 0.5);
+      border-color: var(--primary-purple);
+    }
+    
+    .btn:focus {
+      outline: 3px solid var(--primary-gold);
+      outline-offset: 4px;
+    }
+    
+    .btn:active {
+      transform: translateY(-2px) scale(1.02);
+    }
+    
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-pink), var(--primary-purple));
+      border: none;
+      box-shadow: var(--shadow-pink), 0 5px 30px rgba(255, 110, 199, 0.4);
+      font-size: calc(var(--font-base) * 1.15px);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    
+    .btn-primary:hover {
+      box-shadow: var(--shadow-purple), 0 10px 50px rgba(168, 85, 247, 0.6);
+    }
+    
+    /* Wheel section */
+    .wheel-area {
+      position: relative;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 700px;
+    }
+    
+    .wheel-wrapper {
+      position: relative;
+      width: 700px;
+      height: 700px;
+      perspective: 1600px;
+      perspective-origin: 50% 50%;
+    }
+    
+    .wheel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.05s linear;
+      will-change: transform;
+    }
+    
+    /* Card wrapper */
+    .card-item {
+      position: absolute;
+      width: 140px;
+      height: 200px;
+      top: 50%;
+      left: 50%;
+      margin-left: -70px;
+      margin-top: -100px;
+      perspective: 1400px;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
+    }
+    
+    .card-item:hover {
+      transform: scale(1.1) translateZ(20px);
+      z-index: 100;
+      filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.6));
+    }
+    
+    .card-item:focus {
+      outline: 3px solid var(--primary-gold);
+      outline-offset: 6px;
+      z-index: 100;
+    }
+    
+    /* Card 3D flip */
+    .card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+    
+    .card-side {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      text-align: center;
+      font-size: calc(var(--font-base) * 0.85px);
+      line-height: 1.5;
+      box-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.1),
+        0 4px 8px rgba(0, 0, 0, 0.15),
+        0 8px 16px rgba(0, 0, 0, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Real playing card front design */
+    .card-front {
+      background: linear-gradient(145deg, #ffffff 0%, #f5f5f5 100%);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: #333;
+      font-weight: 700;
+      font-size: calc(var(--font-base) * 2.5px);
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Playing card pattern */
+    .card-front::before {
+      content: '♥';
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: calc(var(--font-base) * 1.2px);
+      color: #ff6ec7;
+      opacity: 0.8;
+    }
+    
+    .card-front::after {
+      content: '♥';
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      font-size: calc(var(--font-base) * 1.2px);
+      color: #ff6ec7;
+      opacity: 0.8;
+      transform: rotate(180deg);
+    }
+    
+    /* Card back - cream/beige like real cards */
+    .card-back {
+      background: linear-gradient(145deg, #fdfbf7 0%, #f8f4ed 100%);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: #2d2d2d;
+      transform: rotateY(180deg);
+      overflow-y: auto;
+      font-weight: 400;
+      padding: 0.9rem;
+      font-size: calc(var(--font-base) * 0.75px);
+      line-height: 1.4;
+    }
+    
+    /* Texture overlay for realism */
+    .card-back::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 2px,
+          rgba(0, 0, 0, 0.015) 2px,
+          rgba(0, 0, 0, 0.015) 4px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(0, 0, 0, 0.015) 2px,
+          rgba(0, 0, 0, 0.015) 4px
+        );
+      pointer-events: none;
+    }
+    
+    /* Highlighted card - golden border */
+    .card.highlighted .card-back {
+      background: linear-gradient(145deg, #fffdf7 0%, #fff9e6 100%);
+      border: 2px solid var(--primary-gold);
+      box-shadow: 
+        0 0 20px rgba(255, 215, 0, 0.5),
+        0 4px 8px rgba(0, 0, 0, 0.15),
+        0 8px 16px rgba(255, 215, 0, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      animation: highlightPulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes highlightPulse {
+      0%, 100% {
+        transform: rotateY(180deg) scale(1);
+        box-shadow: 
+          0 0 25px rgba(255, 215, 0, 0.6),
+          0 4px 8px rgba(0, 0, 0, 0.15),
+          0 8px 20px rgba(255, 215, 0, 0.4);
+      }
+      50% {
+        transform: rotateY(180deg) scale(1.05);
+        box-shadow: 
+          0 0 40px rgba(255, 215, 0, 0.9),
+          0 6px 12px rgba(0, 0, 0, 0.2),
+          0 12px 30px rgba(255, 215, 0, 0.6);
+      }
+    }
+    
+    /* Special highlight panels - different positions */
+    .special-panels {
+      position: relative;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    
+    .special-panel {
+      position: relative;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateX(-100px) scale(0.9);
+      transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    
+    .special-panel.visible {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+    
+    /* Staggered positioning */
+    .special-panel:nth-child(1) {
+      margin-left: 0;
+      animation-delay: 0.1s;
+    }
+    
+    .special-panel:nth-child(2) {
+      margin-left: 10%;
+      transform: translateX(100px) scale(0.9);
+      animation-delay: 0.2s;
+    }
+    
+    .special-panel:nth-child(3) {
+      margin-left: 5%;
+      animation-delay: 0.3s;
+    }
+    
+    .special-panel:nth-child(4) {
+      margin-left: 15%;
+      transform: translateX(100px) scale(0.9);
+      animation-delay: 0.4s;
+    }
+    
+    .special-panel:nth-child(5) {
+      margin-left: 8%;
+      animation-delay: 0.5s;
+    }
+    
+    .special-panel.visible:nth-child(even) {
+      transform: translateX(0) scale(1);
+    }
+    
+    .special-panel.hidden {
+      display: none;
+    }
+    
+    /* Message card display - looks like real card back */
+    .message-card-display {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .message-card-back {
+      background: linear-gradient(145deg, #fffdf7 0%, #fff9e6 100%);
+      border: 2px solid var(--primary-gold);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 
+        0 0 30px rgba(255, 215, 0, 0.6),
+        0 8px 20px rgba(0, 0, 0, 0.2),
+        0 15px 40px rgba(255, 215, 0, 0.4),
+        inset 0 1px 2px rgba(255, 255, 255, 0.3);
+      position: relative;
+      animation: cardGlow 3s ease-in-out infinite;
+    }
+    
+    @keyframes cardGlow {
+      0%, 100% {
+        box-shadow: 
+          0 0 30px rgba(255, 215, 0, 0.6),
+          0 8px 20px rgba(0, 0, 0, 0.2),
+          0 15px 40px rgba(255, 215, 0, 0.4);
+      }
+      50% {
+        box-shadow: 
+          0 0 50px rgba(255, 215, 0, 0.9),
+          0 10px 25px rgba(0, 0, 0, 0.3),
+          0 20px 60px rgba(255, 215, 0, 0.6);
+      }
+    }
+    
+    /* Paper texture */
+    .message-card-back::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 2px,
+          rgba(0, 0, 0, 0.02) 2px,
+          rgba(0, 0, 0, 0.02) 4px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(0, 0, 0, 0.02) 2px,
+          rgba(0, 0, 0, 0.02) 4px
+        );
+      border-radius: 16px;
+      pointer-events: none;
+    }
+    
+    .card-number {
+      font-family: 'Dancing Script', cursive;
+      font-size: calc(var(--font-base) * 1.8px);
+      color: var(--primary-gold);
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      text-shadow: 0 2px 10px rgba(255, 215, 0, 0.5);
+    }
+    
+    .message-text {
+      font-size: calc(var(--font-base) * 1.1px);
+      line-height: 1.8;
+      color: #2d2d2d;
+      font-weight: 400;
+      text-align: left;
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .wheel-wrapper {
+        width: 450px;
+        height: 450px;
+      }
+      
+      .card-item {
+        width: 90px;
+        height: 130px;
+        margin-left: -45px;
+        margin-top: -65px;
+      }
+      
+      .main-title {
+        font-size: calc(var(--font-base) * 2.8px);
+      }
+      
+      .welcome-title {
+        font-size: calc(var(--font-base) * 4px);
+      }
+      
+      .welcome-text {
+        font-size: calc(var(--font-base) * 1.3px);
+      }
+      
+      .subtitle {
+        font-size: calc(var(--font-base) * 1px);
+      }
+      
+      .btn {
+        padding: 0.8rem 1.8rem;
+        font-size: calc(var(--font-base) * 0.9px);
+      }
+      
+      .special-panel {
+        margin-left: 0 !important;
+        padding: 1.5rem;
+      }
+      
+      .card-front {
+        font-size: calc(var(--font-base) * 2px);
+      }
+      
+      .card-back {
+        font-size: calc(var(--font-base) * 0.7px);
+        padding: 0.7rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .wheel-wrapper {
+        width: 340px;
+        height: 340px;
+      }
+      
+      .card-item {
+        width: 70px;
+        height: 100px;
+        margin-left: -35px;
+        margin-top: -50px;
+      }
+      
+      .card-front {
+        font-size: calc(var(--font-base) * 1.8px);
+      }
+      
+      .card-front::before,
+      .card-front::after {
+        font-size: calc(var(--font-base) * 1px);
+      }
+      
+      .card-back {
+        font-size: calc(var(--font-base) * 0.65px);
+        padding: 0.6rem;
+        line-height: 1.3;
+      }
+      
+      .main-title {
+        font-size: calc(var(--font-base) * 2.2px);
+      }
+      
+      .welcome-title {
+        font-size: calc(var(--font-base) * 3.2px);
+      }
+      
+      .welcome-text {
+        font-size: calc(var(--font-base) * 1.1px);
+      }
+      
+      .messages-title {
+        font-size: calc(var(--font-base) * 2.5px);
+      }
+      
+      .special-panel h3 {
+        font-size: calc(var(--font-base) * 1.3px);
+      }
+      
+      .message-card-back {
+        padding: 1.5rem;
+      }
+      
+      .card-number {
+        font-size: calc(var(--font-base) * 1.5px);
+        margin-bottom: 1rem;
+      }
+      
+      .message-text {
+        font-size: calc(var(--font-base) * 0.95px);
+        line-height: 1.6;
+      }
+    }
+    
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Floating particles -->
+  <div class="particles-container" id="particlesBox" aria-hidden="true"></div><!-- Sparkle overlay -->
+  <div class="sparkles" aria-hidden="true"></div><!-- Main app wrapper -->
+  <main class="app-wrapper"><!-- Welcome Screen (Page 1) -->
+   <section class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-content">
+     <h1 class="welcome-title">💖 Welcome 💖</h1>
+     <p class="welcome-text">Tumhare liye kuch bohot special hai...</p><button class="btn btn-primary welcome-btn" id="welcomeBtn"> <span>✨ Experience Shuru Karo ✨</span> </button>
+    </div>
+   </section><!-- Main Wheel Screen (Page 2) -->
+   <div class="main-screen" id="mainScreen" style="display: none;"><!-- Premium entrance -->
+    <header class="entrance-section">
+     <h1 class="main-title" id="mainTitle">Tumhare Liye Kuch Khaas</h1>
+     <p class="subtitle" id="subtitle">Ek premium experience sirf tumhare liye...</p>
+    </header><!-- Controls -->
+    <nav class="controls" role="navigation" aria-label="Wheel controls"><button class="btn btn-primary" id="startBtn" aria-label="Start the magical wheel"> <span id="startText">✨ Shuru Karo</span> </button> <button class="btn" id="audioBtn" aria-label="Play romantic music"> <span id="audioText">🎵 Song Play Karo</span> </button>
+    </nav>
+   </div><!-- Circular wheel -->
+   <section class="wheel-area" aria-label="Interactive card wheel">
+    <div class="wheel-wrapper">
+     <div class="wheel" id="wheel" role="list" aria-label="30 special cards"><!-- Cards generated by JavaScript -->
+     </div>
+    </div>
+   </section> <!-- Special Messages Screen (Page 3) -->
+   <section class="messages-screen" id="messagesScreen" style="display: none;">
+    <header class="messages-header">
+     <h2 class="messages-title">✨ Tumhare Liye Special Messages ✨</h2>
+     <p class="messages-subtitle">Ye 5 cards tumhare liye reveal hue hain...</p>
+    </header>
+    <div class="special-panels" id="specialPanels">
+     <article class="special-panel hidden" role="article">
+      <div class="message-card-display">
+       <div class="message-card-back">
+        <div class="card-number">
+         Card #1
+        </div>
+        <p id="special1" class="message-text"></p>
+       </div>
+      </div>
+     </article>
+     <article class="special-panel hidden" role="article">
+      <div class="message-card-display">
+       <div class="message-card-back">
+        <div class="card-number">
+         Card #2
+        </div>
+        <p id="special2" class="message-text"></p>
+       </div>
+      </div>
+     </article>
+     <article class="special-panel hidden" role="article">
+      <div class="message-card-display">
+       <div class="message-card-back">
+        <div class="card-number">
+         Card #3
+        </div>
+        <p id="special3" class="message-text"></p>
+       </div>
+      </div>
+     </article>
+     <article class="special-panel hidden" role="article">
+      <div class="message-card-display">
+       <div class="message-card-back">
+        <div class="card-number">
+         Card #4
+        </div>
+        <p id="special4" class="message-text"></p>
+       </div>
+      </div>
+     </article>
+     <article class="special-panel hidden" role="article">
+      <div class="message-card-display">
+       <div class="message-card-back">
+        <div class="card-number">
+         Card #5
+        </div>
+        <p id="special5" class="message-text"></p>
+       </div>
+      </div>
+     </article>
+    </div>
+    <div class="messages-actions"><button class="btn btn-primary" id="backToWheelBtn"> <span>🔄 Dobara Spin Karo</span> </button>
+    </div>
+   </section>
+  </main><!-- Audio element --> <!--
+    YAHAN APNA ROMANTIC SONG URL DAALO:
+    Replace the src URL below with your own song URL
+  -->
+  <audio id="bgAudio" loop preload="auto" crossorigin="anonymous"><source src="https://github.com/ramupadhya4466-arch/-audio./blob/main/index.mp3?raw=1" type="audio/mpeg">
+  </audio>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script>
+    /*
+      ═══════════════════════════════════════════════════════════
+      PASSAGES - Yahan edit karo (Respectful yet persuasive)
+      ═══════════════════════════════════════════════════════════
+    */
+    
+    // 30 passages (positive + negative mixed - manipulative psychology)
+    const passages = [
+      "Tumhari smile bilkul genuine hai, log automatically tumhari taraf attract hote hain. Yeh tumhari natural charm hai jo fake nahi ho sakti.",
+      "Sach batau? Koi tumhe samajhta nahi. Akele feel hota hai na? Hamesha? Yeh isliye kyunki tum different ho baaki sab se.",
+      "Tumhare andar creativity ka ocean hai. Tum artist ho chahe tum accept karo ya nahi. Bas sahi motivation chahiye.",
+      "Log tumhari mehnat ko dekh ke jealous hote hain but appreciate nahi karte. Tumhe pata hai yeh baat, feel hota hai na?",
+      "Tumhara sense of humor next level hai. Sabko hasa dete ho but andar se tum kabhi hurt bhi hote ho. Mask pehen ke jite ho.",
+      "Trust issues hain tumhe? Justified hai bhai. Jitne dhoke mile hain past mein, koi bhi guard up rakhega. Yeh tumhari galti nahi.",
+      "Tumhari intelligence average se kaafi upar hai. Bas log tumhe underestimate karte hain kyunki tum show-off nahi karte.",
+      "Tum sabke liye hote ho hamesha. 2 baje raat ko bhi call utha lete ho. But tumhare liye kaun hai? Koi nahi na?",
+      "Tumhare decisions bohot soch samajh ke hote hain. Log impulsive bolte hain but tum calculated risk lete ho actually.",
+      "Kabhi kabhi feel hota hai ki bas give up kar do, koi farak nahi padta. But tum haar nahi maan te, yeh tumhari strength hai.",
+      "Tum empath ho, logon ki energy feel kar lete ho. But yeh gift curse bhi ban jaati hai jab log tumhe drain kar dete hain.",
+      "Tumhare opinions mein weight hai but log ignore kar dete hain. Baad mein pata chalta hai ki tumhari baat sahi thi.",
+      "Tumhari personality mein itni depth hai ki surface level log tumhe samajh hi nahi sakte. Tum ocean ho, puddle nahi.",
+      "Log tumhari kindness ko weakness samajhte hain. Tumhara advantage lete hain. But kind rehna tumhari choice hai, strength hai.",
+      "Confident dikhte ho sab ke saamne but mirror ke saamne khud se sawal karte ho. Imposter syndrome hai, normal hai yeh.",
+      "Tumhari loyalty unconditional hai. Tum relationships mein 100% dete ho. But same energy nahi milti wapas, hurt hota hai.",
+      "Overthinking tumhe khaati hai raat ko. Mind shut down nahi hota. Yeh isliye kyunki tum deeply care karte ho sab cheezon ki.",
+      "Tumse log jealous hain but face pe fake tarif dete hain. Behind your back kuch aur. Vibe se pata chal jaata hai tumhe.",
+      "Tumhare standards high hain aur bilkul theek hai. Settle nahi karna chahiye kabhi. Tum jo deserve karte ho woh mango.",
+      "Emotional intelligence tumhare paas hai jo rare quality hai. Log emotionally immature hain compared to you honestly.",
+      "Duniya fake lagti hai kabhi kabhi? Sab superficial? Yeh isliye kyunki tum authentic ho aur yeh zamana fake prefer karta hai.",
+      "Tumhari presence calm karti hai logon ko. Peaceful aura hai. But tumhe peace kaun deta hai? Yeh socho kabhi.",
+      "Tum 24/7 available rehte ho sabke liye. But emergency mein tumhare liye kaun aayega? List bahut chhoti hogi.",
+      "Tumhara gut feeling bohot accurate hai. Intuition strong hai. Jo sixth sense kehta hai woh suno, galat nahi hota.",
+      "Log tumhe granted lete hain because you're always there. Agar ek baar disappear ho jao, tab pata chalega tumhari value.",
+      "Tum mentally apni age se 5 saal bade ho. Isliye same age ke log bore karte hain. Maturity mismatch hai.",
+      "Tumhari expectations normal hain but log 'demanding' bolte hain. Nahi bhai, tum bas jo do wahi expect karte ho wapas.",
+      "Tum real ho, authentic ho. Pretense nahi karte. Iss fake duniya mein yeh threatening lagta hai logon ko, uncomfortable.",
+      "Sabke problems solve karte ho but apni problems ke liye koi nahi? Therapist friend ban gaye ho but tumhara therapist kaun?",
+      "Tumhare andar bohot potential hai jo abhi tak unlock nahi hua. Bas right person chahiye jo believe kare, support kare. Main kar sakta hoon."
+    ];
+    
+
+    
+    /*
+      ═══════════════════════════════════════════════════════════
+      APPLICATION STATE & LOGIC
+      ═══════════════════════════════════════════════════════════
+    */
+    
+    const defaultConfig = {
+      main_title: "Tumhare Liye Kuch Khaas",
+      subtitle: "Ek premium experience sirf tumhare liye...",
+      start_button: "✨ Shuru Karo",
+      play_audio: "🎵 Song Play Karo"
+    };
+    
+    let currentRotation = 0;
+    let rotationSpeed = 0;
+    let isSpinning = false;
+    let spinPhase = 'idle';
+    let animationId = null;
+    let isAudioPlaying = false;
+    
+    const wheel = document.getElementById('wheel');
+    const startBtn = document.getElementById('startBtn');
+    const audioBtn = document.getElementById('audioBtn');
+    const bgAudio = document.getElementById('bgAudio');
+    const particlesBox = document.getElementById('particlesBox');
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const mainScreen = document.getElementById('mainScreen');
+    const messagesScreen = document.getElementById('messagesScreen');
+    const welcomeBtn = document.getElementById('welcomeBtn');
+    const backToWheelBtn = document.getElementById('backToWheelBtn');
+    
+    // Create floating hearts
+    function createHearts() {
+      const hearts = ['💖', '💕', '✨', '🌹', '💫', '⭐', '🌟'];
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart-particle';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.setProperty('--drift', (Math.random() - 0.5) * 200 + 'px');
+        heart.style.animationDelay = Math.random() * 15 + 's';
+        heart.style.animationDuration = (10 + Math.random() * 10) + 's';
+        particlesBox.appendChild(heart);
+      }
+    }
+    
+    // Create 30 cards in circle
+    function createCards() {
+      wheel.innerHTML = '';
+      const cardCount = 30;
+      const radius = 300;
+      
+      for (let i = 0; i < cardCount; i++) {
+        const angle = (360 / cardCount) * i;
+        const rad = (angle - 90) * (Math.PI / 180);
+        
+        const x = Math.cos(rad) * radius;
+        const y = Math.sin(rad) * radius;
+        
+        const item = document.createElement('div');
+        item.className = 'card-item';
+        item.style.transform = `translate(${x}px, ${y}px) rotate(${angle + 90}deg)`;
+        item.setAttribute('role', 'listitem');
+        item.setAttribute('tabindex', '0');
+        item.setAttribute('aria-label', `Card ${i + 1}`);
+        
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.dataset.index = i;
+        
+        const front = document.createElement('div');
+        front.className = 'card-side card-front';
+        front.textContent = `${i + 1}`;
+        
+        const back = document.createElement('div');
+        back.className = 'card-side card-back';
+        back.textContent = passages[i];
+        
+        card.appendChild(front);
+        card.appendChild(back);
+        item.appendChild(card);
+        
+        item.addEventListener('click', () => flipCard(card));
+        item.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            flipCard(card);
+          }
+        });
+        
+        wheel.appendChild(item);
+      }
+    }
+    
+    function flipCard(card) {
+      card.classList.toggle('flipped');
+    }
+    
+    // Spin animation
+    function animateSpin() {
+      if (!isSpinning) return;
+      
+      currentRotation += rotationSpeed;
+      wheel.style.transform = `rotate(${currentRotation}deg)`;
+      
+      if (spinPhase === 'accelerating') {
+        rotationSpeed += 0.1;
+        if (rotationSpeed >= 12) {
+          rotationSpeed = 12;
+          spinPhase = 'spinning';
+          setTimeout(() => {
+            if (spinPhase === 'spinning') {
+              spinPhase = 'decelerating';
+            }
+          }, 4000);
+        }
+      } else if (spinPhase === 'decelerating') {
+        rotationSpeed -= 0.15;
+        if (rotationSpeed <= 0) {
+          rotationSpeed = 0;
+          isSpinning = false;
+          spinPhase = 'stopped';
+          revealSpecialCards();
+          startBtn.disabled = false;
+          return;
+        }
+      }
+      
+      animationId = requestAnimationFrame(animateSpin);
+    }
+    
+    // Screen transitions
+    function showMainScreen() {
+      welcomeScreen.style.display = 'none';
+      mainScreen.style.display = 'block';
+      messagesScreen.style.display = 'none';
+    }
+    
+    function showMessagesScreen() {
+      welcomeScreen.style.display = 'none';
+      mainScreen.style.display = 'none';
+      messagesScreen.style.display = 'block';
+    }
+    
+    function startWheel() {
+      if (isSpinning) return;
+      
+      hideSpecialPanels();
+      resetCards();
+      
+      isSpinning = true;
+      spinPhase = 'accelerating';
+      rotationSpeed = 0.5;
+      
+      startBtn.disabled = true;
+      animateSpin();
+    }
+    
+    function revealSpecialCards() {
+      const cards = wheel.querySelectorAll('.card');
+      
+      // Randomly select 5 unique cards from 30
+      const allIndices = Array.from({length: 30}, (_, i) => i);
+      const shuffled = allIndices.sort(() => Math.random() - 0.5);
+      const selectedIndices = shuffled.slice(0, 5);
+      
+      // Randomly select 5 unique passages from the 30 passages
+      const shuffledPassages = [...passages].sort(() => Math.random() - 0.5);
+      const selectedPassages = shuffledPassages.slice(0, 5);
+      
+      // First update the back text without flipping
+      selectedIndices.forEach((idx, pos) => {
+        const card = cards[idx];
+        card.classList.add('highlighted');
+        
+        const back = card.querySelector('.card-back');
+        back.textContent = selectedPassages[pos];
+        
+        const panel = document.getElementById(`special${pos + 1}`);
+        if (panel) {
+          panel.textContent = selectedPassages[pos];
+        }
+      });
+      
+      // Wait 1 second, then flip the cards with stagger effect
+      setTimeout(() => {
+        selectedIndices.forEach((idx, pos) => {
+          setTimeout(() => {
+            const card = cards[idx];
+            card.classList.add('flipped');
+          }, pos * 300); // Stagger by 300ms each
+        });
+      }, 1000);
+      
+      // Wait for all flips to complete, then show messages screen
+      setTimeout(() => {
+        showMessagesScreen();
+        showSpecialPanels();
+      }, 3500);
+    }
+    
+    function showSpecialPanels() {
+      const panels = document.querySelectorAll('.special-panel');
+      panels.forEach((panel, i) => {
+        panel.classList.remove('hidden');
+        setTimeout(() => panel.classList.add('visible'), 100 * (i + 1));
+      });
+    }
+    
+    function hideSpecialPanels() {
+      const panels = document.querySelectorAll('.special-panel');
+      panels.forEach(panel => {
+        panel.classList.remove('visible');
+        panel.classList.add('hidden');
+      });
+    }
+    
+    function resetCards() {
+      const cards = wheel.querySelectorAll('.card');
+      cards.forEach((card, idx) => {
+        card.classList.remove('flipped', 'highlighted');
+        const back = card.querySelector('.card-back');
+        back.textContent = passages[idx];
+      });
+    }
+    
+    function toggleAudio() {
+      if (isAudioPlaying) {
+        bgAudio.pause();
+        document.getElementById('audioText').textContent = defaultConfig.play_audio;
+        isAudioPlaying = false;
+      } else {
+        bgAudio.play().catch(err => {
+          const msg = document.createElement('div');
+          msg.textContent = '🎵 Audio blocked - please click again';
+          msg.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:rgba(255,110,199,0.9);color:#fff;padding:1rem 2rem;border-radius:50px;z-index:9999;font-family:Poppins;';
+          document.body.appendChild(msg);
+          setTimeout(() => msg.remove(), 3000);
+        });
+        document.getElementById('audioText').textContent = '⏸️ Song Pause Karo';
+        isAudioPlaying = true;
+      }
+    }
+    
+    welcomeBtn.addEventListener('click', () => {
+      showMainScreen();
+    });
+    
+    startBtn.addEventListener('click', startWheel);
+    audioBtn.addEventListener('click', toggleAudio);
+    
+    backToWheelBtn.addEventListener('click', () => {
+      showMainScreen();
+      resetCards();
+      startBtn.disabled = false;
+    });
+    
+    document.addEventListener('keydown', (e) => {
+      if (e.key === ' ' && e.target === document.body && !isSpinning) {
+        e.preventDefault();
+        startWheel();
+      }
+    });
+    
+    window.addEventListener('DOMContentLoaded', () => {
+      createHearts();
+      createCards();
+    });
+    
+    // Element SDK
+    async function onConfigChange(config) {
+      const mainTitle = document.getElementById('mainTitle');
+      const subtitle = document.getElementById('subtitle');
+      const startText = document.getElementById('startText');
+      const audioText = document.getElementById('audioText');
+      
+      if (mainTitle) mainTitle.textContent = config.main_title || defaultConfig.main_title;
+      if (subtitle) subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+      if (startText) startText.textContent = config.start_button || defaultConfig.start_button;
+      if (audioText && !isAudioPlaying) audioText.textContent = config.play_audio || defaultConfig.play_audio;
+    }
+    
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: () => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['main_title', config.main_title || defaultConfig.main_title],
+          ['subtitle', config.subtitle || defaultConfig.subtitle],
+          ['start_button', config.start_button || defaultConfig.start_button],
+          ['play_audio', config.play_audio || defaultConfig.play_audio]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9acf215fa4676eef',t:'MTc2NTU2MjUyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
